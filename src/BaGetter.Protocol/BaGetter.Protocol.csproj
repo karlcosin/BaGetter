@@ -2,6 +2,11 @@
 
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
+    <!-- NuGet.* 7.x+ no longer ship a netstandard2.0 asset and stamp the net472
+         asset with a higher assembly version than the net10.0 asset, which causes
+         CS1705 against net10.0 consumers. Fallback to the net10.0 asset keeps
+         Protocol aligned with the rest of the repo. -->
+    <AssetTargetFallback>$(AssetTargetFallback);net10.0</AssetTargetFallback>
 
     <PackageTags>NuGet;Protocol</PackageTags>
     <Description>Libraries to interact with NuGet server APIs.</Description>
